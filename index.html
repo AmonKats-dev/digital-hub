@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enabel Digital Learning Hub - Uganda 2023-2028</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #212529;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #006b7a 0%, #0097a7 50%, #00acc1 100%);
+            color: white;
+            padding: 35px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .header > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .enabel-logo {
+            height: 50px;
+            min-width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .enabel-logo img {
+            height: 100%;
+            width: auto;
+            max-width: 200px;
+            object-fit: contain;
+        }
+        
+        .enabel-logo::after {
+            content: 'Enabel';
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            display: none;
+        }
+        
+        .enabel-logo:has(img[src=""])::after,
+        .enabel-logo:not(:has(img[src]))::after {
+            display: block;
+        }
+        
+        .header-title {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header p {
+            opacity: 0.95;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+        
+        .flags-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .flag-image {
+            height: 50px;
+            width: 75px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            object-fit: cover;
+            background: transparent;
+        }
+        
+        .cooperation-symbol {
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            line-height: 1;
+        }
+        
+        .belgium-flag {
+            display: flex;
+            width: 60px;
+            height: 40px;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .flag-black { background: #000; flex: 1; }
+        .flag-yellow { background: #fdda24; flex: 1; }
+        .flag-red { background: #ef3340; flex: 1; }
+        
+        .top-bar {
+            background: #f5f5f5;
+            padding: 20px 50px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .region-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .language-section {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .region-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .region-dropdown {
+            padding: 10px 20px;
+            border: 2px solid #0097a7;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0097a7;
+            background: white;
+            cursor: pointer;
+            min-width: 200px;
+        }
+        
+        .language-toggle {
+            background: white;
+            padding: 4px;
+            border-radius: 25px;
+            display: flex;
+            gap: 3px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn:hover {
+            background: #f5f5f5;
+        }
+        
+        .lang-btn.active {
+            background: #0097a7;
+            color: white;
+        }
+        
+        .main-content {
+            display: flex;
+            min-height: calc(100vh - 180px);
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: #fafafa;
+            border-right: 2px solid #e0e0e0;
+            padding: 30px 0;
+        }
+        
+        .nav-item {
+            padding: 18px 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .nav-item.active {
+            background: white;
+            color: #0097a7;
+            border-left-color: #0097a7;
+        }
+        
+        .nav-icon {
+            font-size: 24px;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .content-area {
+            flex: 1;
+            padding: 40px 50px;
+            overflow-y: auto;
+            max-height: calc(100vh - 180px);
+        }
+        
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page-title {
+            font-size: 42px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+        }
+        
+        .page-subtitle {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            font-weight: 400;
+            /* line-height: 1.6;
+            max-width: 800px; */
+        }
+        
+        .sdg-banner {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            padding: 35px 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            border: 2px solid #ffd54f;
+            box-shadow: 0 4px 16px rgba(255, 193, 7, 0.15);
+        }
+        
+        .sdg-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+        
+        .sdg-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 50px;
+            padding-bottom: 10px;
+        }
+        
+        .sdg-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .sdg-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .sdg-tooltip {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .sdg-tooltip::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 5px solid #333;
+        }
+        
+        .sdg-icon:hover .sdg-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-3px);
+        }
+        
+        .sdg-2 { background: #d3a029; }
+        .sdg-3 { background: #4c9f38; }
+        .sdg-4 { background: #c5192d; }
+        .sdg-5 { background: #ff3a21; }
+        .sdg-8 { background: #a21942; }
+        .sdg-10 { background: #dd1367; }
+        .sdg-13 { background: #3f7e44; }
+        .sdg-16 { background: #00689d; }
+        
+        .sdg-description {
+            font-size: 15px;
+            color: #555;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .program-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0097a7, #00acc1);
+            transform: scaleX(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .program-card:hover {
+            border-color: #0097a7;
+            box-shadow: 0 12px 40px rgba(0, 151, 167, 0.2);
+            transform: translateY(-8px);
+        }
+        
+        .program-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .program-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+        
+        .program-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #0097a7, #00acc1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+        
+        .program-info {
+            flex: 1;
+        }
+        
+        .program-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+        
+        .program-subtitle {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        
+        .program-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        
+        .tag-wework { background: #e3f2fd; color: #1976d2; }
+        .tag-welearn { background: #f3e5f5; color: #7b1fa2; }
+        .tag-wecare { background: #fce4ec; color: #c2185b; }
+        .tag-wetrain { background: #e8f5e9; color: #388e3c; }
+        
+        .program-description {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        
+        .target-badge {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .target-text {
+            font-size: 13px;
+            color: #856404;
+            font-weight: 600;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #0097a7 0%, #00acc1 100%);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(0, 151, 167, 0.25);
+            letter-spacing: 0.3px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #00838f 0%, #0097a7 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 151, 167, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #0097a7;
+            border: 2px solid #0097a7;
+        }
+        
+        .btn-secondary:hover {
+            background: #fce4ec;
+        }
+        
+        .innovation-badge {
+            background: linear-gradient(135deg, #673ab7, #9c27b0);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .innovation-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .innovation-list {
+            font-size: 15px;
+            line-height: 2;
+            opacity: 0.95;
+        }
+        
+        .info-banner {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .info-title {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 10px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-text {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .course-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .course-card:hover {
+            border-color: #0097a7;
+            box-shadow: 0 5px 20px rgba(0, 151, 167, 0.1);
+        }
+        
+        .course-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+        
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0097a7, #00acc1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            flex-shrink: 0;
+        }
+        
+        .course-info {
+            flex: 1;
+        }
+        
+        .course-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .course-meta {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .course-description {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            border-color: #0097a7;
+            transform: translateY(-3px);
+        }
+        
+        .stat-value {
+            font-size: 42px;
+            font-weight: bold;
+            color: #0097a7;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .progress-section {
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 60px 50px;
+            margin: 0 -50px 50px -50px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 40px;
+            /* line-height: 1.6;
+            max-width: 700px; */
+        }
+        
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .metric-card {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .metric-value {
+            font-size: 46px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0097a7, #00acc1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .metric-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: inline-block;
+            padding: 4px 0;
+        }
+        
+        .metric-card:hover .metric-label {
+            color: #0097a7;
+            transform: translateY(-2px);
+            letter-spacing: 1.2px;
+        }
+        
+        .metric-label::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, #0097a7, #00acc1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+        
+        .metric-card:hover .metric-label::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e9ecef;
+            padding: 50px 50px 30px;
+            text-align: center;
+            border-top: 4px solid #0097a7;
+        }
+        
+        .funding-text {
+            font-size: 16px;
+            color: #adb5bd;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .funder-logos {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .eu-logo {
+            background: #003399;
+            color: #ffcc00;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        .belgium-logo {
+            display: flex;
+            height: 30px;
+            width: 60px;
+            border: 1px solid #ccc;
+        }
+        
+        .contact-info {
+            font-size: 14px;
+            color: #adb5bd;
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+        
+        .footer-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            font-size: 13px;
+            color: #e9ecef;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .badge-icon {
+            font-size: 18px;
+        }
+        
+        @media (max-width: 1200px) {
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid #e0e0e0;
+            }
+            
+            .content-area {
+                padding: 30px 20px;
+            }
+            
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .top-bar {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <div class="enabel-logo">
+                    <img src="asset/logo-Enabel.png" alt="Enabel Logo">
+                </div>
+                <div class="header-title">
+                    <h1>Enabel Digital Learning Hub</h1>
+                    <p>Belgium-Uganda Development Cooperation Programme 2023-2028</p>
+                </div>
+            </div>
+            <div class="flags-container">
+                <img src="asset/belgium-flag.jpg" alt="Belgium Flag" class="flag-image">
+                <div class="cooperation-symbol">🤝</div>
+                <img src="asset/uganda-flag.jpg" alt="Uganda Flag" class="flag-image">
+            </div>
+        </div>
+        
+        <div class="top-bar">
+            <div class="region-selector">
+                <span class="region-label">📍 Select Your Region:</span>
+                <select class="region-dropdown" id="mainRegion" onchange="updateSubRegions()">
+                    <option value="">Choose a region...</option>
+                    <option value="albertine">Albertine/Rwenzori</option>
+                    <option value="busoga">Busoga</option>
+                    <option value="west-nile">West Nile</option>
+                    <option value="kampala">Kampala Metropolitan</option>
+                    <option value="acholi">Acholi</option>
+                </select>
+                <select class="region-dropdown" id="subRegion" style="display: none;" onchange="showLanguageSection()">
+                    <option value="">Select district...</option>
+                </select>
+                <div class="language-section" id="languageSection" style="display: none;">
+                    <span class="region-label">🗣️ Select Language:</span>
+                    <div class="language-toggle" id="languageToggle">
+                        <button class="lang-btn active">English</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="nav-item active" onclick="showPage('programs')">
+                    <span class="nav-icon">🎯</span>
+                    <span>Our Programmes</span>
+                </div>
+                <div class="nav-item" onclick="showPage('skills')">
+                    <span class="nav-icon">💼</span>
+                    <span>Skills Development</span>
+                </div>
+                <div class="nav-item" onclick="showPage('education')">
+                    <span class="nav-icon">📚</span>
+                    <span>Education</span>
+                </div>
+                <div class="nav-item" onclick="showPage('health')">
+                    <span class="nav-icon">🏥</span>
+                    <span>Health</span>
+                </div>
+                <div class="nav-item" onclick="showPage('learning')">
+                    <span class="nav-icon">📖</span>
+                    <span>My Learning</span>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <!-- Programs Page -->
+                <div id="programs" class="page-content active">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Transforming Lives Through Education & Development</h1>
+                            <p class="hero-subtitle">Enabel's comprehensive digital learning platform empowers communities across Uganda with skills, knowledge, and opportunities for sustainable economic growth and social development.</p>
+                            
+                            <div class="impact-metrics">
+                                <div class="metric-card">
+                                    <div class="metric-value">159,000+</div>
+                                    <div class="metric-label">People Impacted</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">124</div>
+                                    <div class="metric-label">Schools Supported</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">25,000+</div>
+                                    <div class="metric-label">Youth Trained</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">€50M+</div>
+                                    <div class="metric-label">Investment Committed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="page-title">Enabel Programmes in Uganda</h1>
+                    <p class="page-subtitle">Empowering young people and women to become economically independent citizens through comprehensive skills development, quality education, and improved healthcare services.</p>
+                    
+                    <div class="sdg-banner">
+                        <div class="sdg-title">🌍 Contributing to UN Sustainable Development Goals</div>
+                        <div class="sdg-icons">
+                            <div class="sdg-icon sdg-2">
+                                <span>2</span>
+                                <div class="sdg-tooltip">Zero Hunger</div>
+                            </div>
+                            <div class="sdg-icon sdg-3">
+                                <span>3</span>
+                                <div class="sdg-tooltip">Good Health and Well-being</div>
+                            </div>
+                            <div class="sdg-icon sdg-4">
+                                <span>4</span>
+                                <div class="sdg-tooltip">Quality Education</div>
+                            </div>
+                            <div class="sdg-icon sdg-5">
+                                <span>5</span>
+                                <div class="sdg-tooltip">Gender Equality</div>
+                            </div>
+                            <div class="sdg-icon sdg-8">
+                                <span>8</span>
+                                <div class="sdg-tooltip">Decent Work and Economic Growth</div>
+                            </div>
+                            <div class="sdg-icon sdg-10">
+                                <span>10</span>
+                                <div class="sdg-tooltip">Reduced Inequalities</div>
+                            </div>
+                            <div class="sdg-icon sdg-13">
+                                <span>13</span>
+                                <div class="sdg-tooltip">Climate Action</div>
+                            </div>
+                            <div class="sdg-icon sdg-16">
+                                <span>16</span>
+                                <div class="sdg-tooltip">Peace, Justice and Strong Institutions</div>
+                            </div>
+                        </div>
+                        <div class="sdg-description">
+                            All our programmes contribute to achieving the United Nations Sustainable Development Goals for a better future
+                        </div>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="program-card">
+                            <div class="program-header">
+                                <div class="program-icon">💼</div>
+                                <div class="program-info">
+                                    <div class="program-title">WeWork</div>
+                                    <div class="program-subtitle">Skills, Decent Jobs & Private Sector Support</div>
+                                    <span class="program-tag tag-wework">Belgium & EU Co-funded</span>
+                                </div>
+                            </div>
+                            <div class="program-description">
+                                Building skills and creating decent work opportunities for youth. Training in green economy, agriculture, tourism, and entrepreneurship with access to finance and business development services.
+                            </div>
+                            <div class="target-badge">
+                                <div class="target-text">🎯 Target: 25,000 youth trained • 20,000+ jobs created • 3,600 MSMEs supported</div>
+                            </div>
+                            <button class="btn">Explore WeWork Courses</button>
+                        </div>
+                        
+                        <div class="program-card">
+                            <div class="program-header">
+                                <div class="program-icon">📚</div>
+                                <div class="program-info">
+                                    <div class="program-title">WeLearn & WeTeach</div>
+                                    <div class="program-subtitle">Quality Secondary Education</div>
+                                    <span class="program-tag tag-welearn">Belgium & EU Co-funded</span>
+                                </div>
+                            </div>
+                            <div class="program-description">
+                                Tackling Uganda's high dropout rate by supporting 124 schools, training teachers, improving infrastructure, and working with communities to reduce barriers to education.
+                            </div>
+                            <div class="target-badge">
+                                <div class="target-text">🎯 Target: 100,000 students completing education • 5,000 teachers trained</div>
+                            </div>
+                            <button class="btn">Explore Education Resources</button>
+                        </div>
+                        
+                        <div class="program-card">
+                            <div class="program-header">
+                                <div class="program-icon">🏥</div>
+                                <div class="program-info">
+                                    <div class="program-title">WeCare</div>
+                                    <div class="program-subtitle">Maternal & Child Health</div>
+                                    <span class="program-tag tag-wecare">Belgium Funded</span>
+                                </div>
+                            </div>
+                            <div class="program-description">
+                                Preventing maternal deaths through improved healthcare services, strengthened emergency medical systems, and community engagement in health facility management.
+                            </div>
+                            <div class="target-badge">
+                                <div class="target-text">🎯 Target: 19,000 mothers supported • 27,000 children immunized</div>
+                            </div>
+                            <button class="btn">Explore Health Education</button>
+                        </div>
+                        
+                        <div class="program-card">
+                            <div class="program-header">
+                                <div class="program-icon">👨‍⚕️</div>
+                                <div class="program-info">
+                                    <div class="program-title">WeTrain4Health</div>
+                                    <div class="program-subtitle">Health Worker Training</div>
+                                    <span class="program-tag tag-wetrain">Belgium Funded</span>
+                                </div>
+                            </div>
+                            <div class="program-description">
+                                Training the next generation of health workers at Fort Portal College of Health Sciences, Jinja School of Nursing and Midwifery, and Hoima School of Nursing and Midwifery.
+                            </div>
+                            <div class="target-badge">
+                                <div class="target-text">🎯 Target: 15,000+ health workers trained for Uganda's future</div>
+                            </div>
+                            <button class="btn">Explore Training Programs</button>
+                        </div>
+                    </div>
+                    
+                    <div class="innovation-badge">
+                        <div class="innovation-title">
+                            <span>💡</span>
+                            <span>Innovation in Learning & Development</span>
+                        </div>
+                        <div class="innovation-list">
+                            • Work Readiness Programme - First employment experience with 200+ partner companies<br>
+                            • Digital Entrepreneurship Academy - Online business skills training<br>
+                            • Mobile Learning Boxes - Learning materials for remote areas<br>
+                            • Online Courses - Accessible training anytime, anywhere<br>
+                            • Academic Management Systems - Digital tools for education institutions
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Skills Page - COMPLETE VERSION -->
+                <div id="skills" class="page-content">
+                    <h1 class="page-title">Skills Development - WeWork Programme</h1>
+                    <p class="page-subtitle">Building the workforce of tomorrow through practical skills training</p>
+                    
+                    <div class="info-banner">
+                        <div class="info-title">
+                            <span>💼</span>
+                            <span>The Employment Challenge</span>
+                        </div>
+                        <div class="info-text">
+                            Every year, 800,000 Ugandans enter the job market competing for only 70,000 available opportunities. WeWork addresses this gap by providing relevant technical and soft skills, access to finance, and supporting job-generating businesses.
+                        </div>
+                    </div>
+                    
+                    <h2 style="margin: 30px 0 20px; color: #333; font-size: 28px;">🌱 Green Economy Skills</h2>
+                    
+                    <div class="cards-grid">
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">☀️</div>
+                                <div class="course-info">
+                                    <div class="course-title">Solar Energy Installation</div>
+                                    <div class="course-meta">Renewable Energy • 12 weeks • Certificate</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Learn to install and maintain solar photovoltaic systems. High-demand skill in Uganda's transition to renewable energy. Hands-on training with industry-standard equipment.
+                            </div>
+                            <button class="btn">Enroll Now</button>
+                            <button class="btn btn-secondary" style="margin-left: 10px;">Course Details</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">♻️</div>
+                                <div class="course-info">
+                                    <div class="course-title">Waste Recycling Business</div>
+                                    <div class="course-meta">Green Business • 8 weeks • Certificate</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Start a profitable waste recycling enterprise while protecting the environment. Learn collection, sorting, processing, and marketing of recycled materials.
+                            </div>
+                            <button class="btn">Enroll Now</button>
+                            <button class="btn btn-secondary" style="margin-left: 10px;">Course Details</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">🏠</div>
+                                <div class="course-info">
+                                    <div class="course-title">Climate-Smart Architecture</div>
+                                    <div class="course-meta">Green Construction • 10 weeks • Certificate</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Design and build climate-responsive structures using sustainable materials and energy-efficient techniques. Learn the manifesto for climate-responsive design.
+                            </div>
+                            <button class="btn">Enroll Now</button>
+                            <button class="btn btn-secondary" style="margin-left: 10px;">Course Details</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">🌳</div>
+                                <div class="course-info">
+                                    <div class="course-title">Sustainable Forestry Management</div>
+                                    <div class="course-meta">Green Economy • 8 weeks • Certificate</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Learn responsible forest management, tree planting, and sustainable timber harvesting. Essential for environmental conservation and green economy development.
+                            </div>
+                            <button class="btn">Enroll Now</button>
+                            <button class="btn btn-secondary" style="margin-left: 10px;">Course Details</button>
+                        </div>
+                    </div>
+                    
+                    <h2 style="margin: 40px 0 20px; color: #333; font-size: 28px;">🌾 Agro-Ecological Farming</h2>
+                    
+                    <div class="cards-grid">
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">🌱</div>
+                                <div class="course-info">
+                                    <div class="course-title">Integrated Farming Systems</div>
+                                    <div class="course-meta">Agriculture • 8 weeks • Certificate</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Master agro-ecological and integrated farming approaches for sustainable, profitable agriculture. Combine crops, livestock, and aquaculture for maximum productivity.
+                            </div>
+                            <button class="btn">Enroll Now</button>
+                            <button class="btn btn-secondary" style="margin-left: 10px;">Course Details</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">🏨</div>
+                                <div class="course-info">
+                                    <div class="course-title">Sustainable Tourism Management</div>
+                                    <div class="course-meta">Tourism & Hospitality • 12 weeks • Certificate</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Build a career in Uganda's growing tourism industry. Learn hospitality management, tour guiding, and sustainable tourism practices for the Rwenzori and Busoga regions.
+                            </div>
+                            <button class="btn">Enroll Now</button>
+                            <button class="btn btn-secondary" style="margin-left: 10px;">Course Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="info-banner" style="background: #fff3cd; border-left-color: #ffc107; margin-top: 40px;">
+                        <div class="info-title" style="color: #f57c00;">
+                            <span>🤝</span>
+                            <span>Work Readiness Programme</span>
+                        </div>
+                        <div class="info-text">
+                            Get your first employment experience with over 200 partner companies across Uganda. Build essential job-readiness skills including communication, teamwork, problem-solving, and professional etiquette. Launch your career with real workplace experience!
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Education Page - COMPLETE VERSION -->
+                <div id="education" class="page-content">
+                    <h1 class="page-title">Education - WeLearn & WeTeach</h1>
+                    <p class="page-subtitle">Improving access, retention and completion of quality secondary education</p>
+                    
+                    <div class="info-banner">
+                        <div class="info-title">
+                            <span>📚</span>
+                            <span>The Dropout Crisis</span>
+                        </div>
+                        <div class="info-text">
+                            7 out of 10 students in Uganda drop out within the first four years of secondary education, making the country's dropout rate one of the highest globally. WeLearn & WeTeach tackles this through teacher training, infrastructure improvement, and community engagement.
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">124</div>
+                            <div class="stat-label">Schools Supported</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">5,000</div>
+                            <div class="stat-label">Teachers in Training</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">100,000</div>
+                            <div class="stat-label">Students Benefiting</div>
+                        </div>
+                    </div>
+                    
+                    <h2 style="margin: 40px 0 20px; color: #333; font-size: 28px;">For Teachers</h2>
+                    
+                    <div class="cards-grid">
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">👨‍🏫</div>
+                                <div class="course-info">
+                                    <div class="course-title">Modern Teaching Methods</div>
+                                    <div class="course-meta">Teacher Professional Development • Ongoing</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Upgrade your teaching skills with student-centered, interactive pedagogical methods. Focus on active learning, differentiated instruction, and assessment for learning.
+                            </div>
+                            <button class="btn">Access Course</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">💻</div>
+                                <div class="course-info">
+                                    <div class="course-title">Digital Teaching Tools</div>
+                                    <div class="course-meta">ICT Integration • 6 weeks</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Learn to effectively integrate computers and digital resources into your classroom. Make learning relevant and compatible with 21st-century demands.
+                            </div>
+                            <button class="btn">Access Course</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">📊</div>
+                                <div class="course-info">
+                                    <div class="course-title">School Management & Leadership</div>
+                                    <div class="course-meta">Educational Leadership • 8 weeks</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Strengthen school governance and leadership skills. Work with local authorities to improve management and create conducive learning environments.
+                            </div>
+                            <button class="btn">Access Course</button>
+                        </div>
+                    </div>
+                    
+                    <h2 style="margin: 40px 0 20px; color: #333; font-size: 28px;">For Students</h2>
+                    
+                    <div class="cards-grid">
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">📖</div>
+                                <div class="course-info">
+                                    <div class="course-title">Study Skills Mastery</div>
+                                    <div class="course-meta">Academic Success • 4 weeks</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Improve your reading comprehension, note-taking, time management, and exam preparation skills. Essential techniques for academic success.
+                            </div>
+                            <button class="btn">Start Learning</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">🔬</div>
+                                <div class="course-info">
+                                    <div class="course-title">Science Practical Skills</div>
+                                    <div class="course-meta">STEM Education • 8 weeks</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Master laboratory techniques, scientific inquiry methods, and experimental design. Hands-on science education for better understanding.
+                            </div>
+                            <button class="btn">Start Learning</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Health Page - COMPLETE VERSION -->
+                <div id="health" class="page-content">
+                    <h1 class="page-title">Health Programmes</h1>
+                    <p class="page-subtitle">WeCare for maternal and child health • WeTrain4Health for health workers</p>
+                    
+                    <div class="info-banner" style="background: #ffebee; border-left-color: #f44336;">
+                        <div class="info-title" style="color: #c62828;">
+                            <span>🚨</span>
+                            <span>The Maternal Health Crisis</span>
+                        </div>
+                        <div class="info-text">
+                            Every day, 16 mothers in Uganda lose their lives due to childbirth-related complications. WeCare is working to prevent these deaths through improved healthcare services, strengthened emergency medical systems, and community engagement.
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">19,000</div>
+                            <div class="stat-label">Mothers to Receive Care</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">27,000</div>
+                            <div class="stat-label">Children to be Immunized</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">15,000+</div>
+                            <div class="stat-label">Health Workers in Training</div>
+                        </div>
+                    </div>
+                    
+                    <h2 style="margin: 40px 0 20px; color: #333; font-size: 28px;">🤰 WeCare - Community Health Education</h2>
+                    
+                    <div class="cards-grid">
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">👶</div>
+                                <div class="course-info">
+                                    <div class="course-title">Antenatal Care Essentials</div>
+                                    <div class="course-meta">Maternal Health • 3 hours</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Learn about pregnancy care, nutrition, danger signs during pregnancy, and when to seek medical help. Empowering communities to actively seek medical care.
+                            </div>
+                            <button class="btn">Start Course</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">💉</div>
+                                <div class="course-info">
+                                    <div class="course-title">Child Immunization Guide</div>
+                                    <div class="course-meta">Child Health • 2 hours</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Complete immunization schedule and why vaccines are critical for your child's health. Prevent diseases through timely vaccination.
+                            </div>
+                            <button class="btn">Start Course</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">🏥</div>
+                                <div class="course-info">
+                                    <div class="course-title">Emergency Medical Response</div>
+                                    <div class="course-meta">Community Health • 4 hours</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Learn to recognize medical emergencies and respond appropriately. Understanding the emergency medical system and when to use it.
+                            </div>
+                            <button class="btn">Start Course</button>
+                        </div>
+                    </div>
+                    
+                    <h2 style="margin: 40px 0 20px; color: #333; font-size: 28px;">👨‍⚕️ WeTrain4Health - Professional Training</h2>
+                    
+                    <div class="cards-grid">
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">🏥</div>
+                                <div class="course-info">
+                                    <div class="course-title">Nursing & Midwifery Programme</div>
+                                    <div class="course-meta">Professional Training • 3 years • Diploma</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Comprehensive professional training at Fort Portal College of Health Sciences, Jinja School of Nursing and Midwifery, or Hoima School of Nursing and Midwifery. Build Uganda's healthcare workforce.
+                            </div>
+                            <button class="btn">Learn More</button>
+                            <button class="btn btn-secondary" style="margin-left: 10px;">Apply Now</button>
+                        </div>
+                        
+                        <div class="course-card">
+                            <div class="course-header">
+                                <div class="course-icon">👨‍⚕️</div>
+                                <div class="course-info">
+                                    <div class="course-title">Clinical Medicine Training</div>
+                                    <div class="course-meta">Professional Training • 3 years • Diploma</div>
+                                </div>
+                            </div>
+                            <div class="course-description">
+                                Train as a clinical officer to provide essential medical services in Health Centre IVs and hospitals. Meeting Uganda's growing demand for healthcare services.
+                            </div>
+                            <button class="btn">Learn More</button>
+                            <button class="btn btn-secondary" style="margin-left: 10px;">Apply Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="info-banner" style="background: #e8f5e9; border-left-color: #4caf50; margin-top: 40px;">
+                        <div class="info-title" style="color: #2e7d32;">
+                            <span>🏥</span>
+                            <span>Improved Healthcare Infrastructure</span>
+                        </div>
+                        <div class="info-text">
+                            WeCare strengthens Health Centre IVs and General Hospitals through improved infrastructure, equipment, and quality of care. Community members and local authorities are engaged in health facility management, promoting shared accountability and better outcomes.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- My Learning Page - COMPLETE VERSION -->
+                <div id="learning" class="page-content">
+                    <h1 class="page-title">My Learning Dashboard</h1>
+                    <p class="page-subtitle">Track your progress and achievements</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Courses Enrolled</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">Courses Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">38h</div>
+                            <div class="stat-label">Total Learning Time</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Certificates Earned</div>
+                        </div>
+                    </div>
+                    
+                    <h2 style="margin: 40px 0 20px; color: #333; font-size: 28px;">Continue Learning</h2>
+                    
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-icon">☀️</div>
+                            <div class="course-info">
+                                <div class="course-title">Solar Energy Installation</div>
+                                <div class="course-meta">WeWork Programme • Module 6 of 12</div>
+                            </div>
+                        </div>
+                        <div class="progress-section">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="font-size: 15px; color: #666;">Your Progress</span>
+                                <span style="font-size: 18px; font-weight: bold; color: #0097a7;">48%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 48%; background: linear-gradient(90deg, #0097a7, #00acc1);"></div>
+                            </div>
+                        </div>
+                        <button class="btn" style="margin-top: 20px;">Continue to Module 6</button>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-icon">👶</div>
+                            <div class="course-info">
+                                <div class="course-title">Antenatal Care Essentials</div>
+                                <div class="course-meta">WeCare Programme • Module 2 of 4</div>
+                            </div>
+                        </div>
+                        <div class="progress-section">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="font-size: 15px; color: #666;">Your Progress</span>
+                                <span style="font-size: 18px; font-weight: bold; color: #0097a7;">50%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%; background: linear-gradient(90deg, #0097a7, #00acc1);"></div>
+                            </div>
+                        </div>
+                        <button class="btn" style="margin-top: 20px;">Continue to Module 2</button>
+                    </div>
+                    
+                    <h2 style="margin: 40px 0 20px; color: #333; font-size: 28px;">My Certificates</h2>
+                    
+                    <div class="course-card" style="border-color: #4caf50; background: linear-gradient(135deg, #ffffff, #f1f8f4);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                            <div>
+                                <h3 style="font-size: 22px; color: #333; margin-bottom: 8px;">📜 Integrated Farming Systems</h3>
+                                <p style="color: #666; margin-bottom: 5px;">WeWork Programme</p>
+                                <p style="color: #4caf50; font-weight: bold; font-size: 14px;">✓ Verified by Enabel Uganda</p>
+                            </div>
+                            <div style="text-align: right; color: #666; font-size: 13px;">
+                                Issued: October 2025
+                            </div>
+                        </div>
+                        <button class="btn">📥 Download Certificate</button>
+                        <button class="btn btn-secondary" style="margin-left: 10px;">🔗 Share Certificate</button>
+                    </div>
+                    
+                    <div class="course-card" style="border-color: #4caf50; background: linear-gradient(135deg, #ffffff, #f1f8f4);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                            <div>
+                                <h3 style="font-size: 22px; color: #333; margin-bottom: 8px;">📜 Child Immunization Guide</h3>
+                                <p style="color: #666; margin-bottom: 5px;">WeCare Programme</p>
+                                <p style="color: #4caf50; font-weight: bold; font-size: 14px;">✓ Verified by Enabel Uganda</p>
+                            </div>
+                            <div style="text-align: right; color: #666; font-size: 13px;">
+                                Issued: September 2025
+                            </div>
+                        </div>
+                        <button class="btn">📥 Download Certificate</button>
+                        <button class="btn btn-secondary" style="margin-left: 10px;">🔗 Share Certificate</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="funding-text">Co-funded by the European Union and the Kingdom of Belgium</div>
+            <div class="funder-logos">
+                <div class="eu-logo">EU</div>
+                <div class="belgium-logo">
+                    <div class="flag-black"></div>
+                    <div class="flag-yellow"></div>
+                    <div class="flag-red"></div>
+                </div>
+            </div>
+            <div class="footer-badges">
+                <div class="badge">
+                    <span class="badge-icon">✓</span>
+                    <span>EU & Belgium Funded</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">🌍</span>
+                    <span>UN SDG Aligned</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">🔒</span>
+                    <span>Secure Platform</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">📊</span>
+                    <span>Impact Verified</span>
+                </div>
+            </div>
+            <div class="contact-info">
+                <strong>Enabel - Belgian Development Agency in Uganda</strong><br>
+                Lower Kololo Terrace, Plot 1B | P.O BOX 40131 – Kampala<br>
+                T: +256 414 23 05 43 | E: uganda@enabel.be | W: enabel.be
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Region data based on the map
+        const regionData = {
+            'albertine': [
+                'Kasese',
+                'Kabarole',
+                'Kyegegwa',
+                'Kikuube',
+                'Masindi',
+                'Bulisa',
+                'Kiryandongo',
+                'Hoima'
+            ],
+            'busoga': [
+                'Jinja',
+                'Kamuli',
+                'Iganga',
+                'Mayuge',
+                'Bugiri',
+                'Bugweri'
+            ],
+            'west-nile': [
+                'Arua',
+                'Madi-Okollo',
+                'Adjumani',
+                'Terego',
+                'Yumbe'
+            ],
+            'kampala': [
+                'Kampala',
+                'Wakiso',
+                'Mukono'
+            ],
+            'acholi': [
+                'Lamwo',
+                'Kitgum'
+            ]
+        };
+
+        // Languages spoken in each region
+        const regionLanguages = {
+            'albertine': ['English', 'Rutooro', 'Runyankole', 'Runyoro', 'Luganda', 'Rukonjo'],
+            'busoga': ['English', 'Lusoga', 'Luganda'],
+            'west-nile': ['English', 'Lugbala', 'Madi'],
+            'kampala': ['English', 'Luganda'],
+            'acholi': ['English', 'Acholi']
+        };
+
+        function updateSubRegions() {
+            const mainRegion = document.getElementById('mainRegion').value;
+            const subRegionSelect = document.getElementById('subRegion');
+            const languageSection = document.getElementById('languageSection');
+            const languageToggle = document.getElementById('languageToggle');
+            
+            // Clear existing options
+            subRegionSelect.innerHTML = '<option value="">Select district...</option>';
+            
+            if (mainRegion && regionData[mainRegion]) {
+                // Show sub-region dropdown
+                subRegionSelect.style.display = 'inline-block';
+                
+                // Populate with districts
+                regionData[mainRegion].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district.toLowerCase().replace(/\s+/g, '-');
+                    option.textContent = district;
+                    subRegionSelect.appendChild(option);
+                });
+
+                // Hide language section until district is selected
+                languageSection.style.display = 'none';
+            } else {
+                // Hide sub-region dropdown and language section if no region selected
+                subRegionSelect.style.display = 'none';
+                languageSection.style.display = 'none';
+            }
+        }
+        
+        function showLanguageSection() {
+            const subRegion = document.getElementById('subRegion').value;
+            const languageSection = document.getElementById('languageSection');
+            const languageToggle = document.getElementById('languageToggle');
+            const mainRegion = document.getElementById('mainRegion').value;
+            
+            if (subRegion && mainRegion) {
+                // Show and populate language section
+                languageSection.style.display = 'flex';
+                languageToggle.innerHTML = '';
+                
+                // Add language buttons based on region
+                if (regionLanguages[mainRegion]) {
+                    regionLanguages[mainRegion].forEach((language, index) => {
+                        const button = document.createElement('button');
+                        button.className = 'lang-btn' + (index === 0 ? ' active' : '');
+                        button.textContent = language;
+                        button.onclick = function() {
+                            // Remove active class from all buttons
+                            document.querySelectorAll('.lang-btn').forEach(btn => {
+                                btn.classList.remove('active');
+                            });
+                            // Add active class to clicked button
+                            this.classList.add('active');
+                        };
+                        languageToggle.appendChild(button);
+                    });
+                }
+            } else {
+                // Hide language section if no district selected
+                languageSection.style.display = 'none';
+            }
+        }
+        
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.closest('.nav-item').classList.add('active');
+            
+            // Scroll to top of content area
+            document.querySelector('.content-area').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
